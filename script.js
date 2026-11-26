@@ -1,119 +1,255 @@
-const pageLoader = document.getElementById('page-loader');
-const loaderBar = document.getElementById('loader-progress-bar');
-const loaderPercent = document.getElementById('loader-percent');
-const loaderMessage = document.getElementById('loader-message');
-const loaderProgress = document.querySelector('.loader-progress');
+// Zachowanie strony: sekcje, dźwięk, osiągnięcia, ekwipunek, kopiowanie.
+(function () {
+  "use strict";
+  var IDS = ["o-mnie", "projekty", "umiejetnosci", "kontakt"];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  function $(sel) { return document.querySelector(sel); }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
-if (pageLoader && loaderBar && loaderPercent && loaderMessage && loaderProgress) {
-  const messages = [
-    [15, 'Uruchamiam projekt...'],
-    [40, 'Ładuję zasoby...'],
-    [70, 'Układam interfejs...'],
-    [90, 'Prawie gotowe...']
-  ];
-  let progress = 0;
-  let messageIndex = 0;
-  const loaderStartedAt = Date.now();
-  const minimumLoaderTime = 1000; // 1.0 second
+  /* ---------- Dźwięk ---------- */
+  var soundBtn = $("#sound");
+  var soundOn = true;
+  var audio = null;
+  try { if (localStorage.getItem("pawel-sound") === "off") soundOn = false; } catch (e) {}
 
-  const updateLoader = (value) => {
-    progress = Math.min(value, 100);
-    loaderBar.style.width = `${progress}%`;
-    loaderPercent.textContent = `${progress}%`;
-    loaderProgress.setAttribute('aria-valuenow', progress);
-
-    if (messageIndex < messages.length && progress >= messages[messageIndex][0]) {
-      loaderMessage.textContent = messages[messageIndex][1];
-      messageIndex += 1;
-    }
-  };
-
-  const loadingInterval = window.setInterval(() => {
-    if (progress < 90) {
-      updateLoader(progress + Math.ceil(Math.random() * 8));
-    }
-  }, 180);
-
-  window.addEventListener('load', () => {
-    window.clearInterval(loadingInterval);
-    const finishLoading = () => {
-      updateLoader(100);
-      loaderMessage.textContent = 'Gotowe!';
-      window.setTimeout(() => pageLoader.classList.add('is-hidden'), 500);
-    };
-    const remainingTime = minimumLoaderTime - (Date.now() - loaderStartedAt);
-
-    window.setTimeout(finishLoading, Math.max(remainingTime, 0));
-  });
-}
-
-const bgDots = document.getElementById('bg-dots');
-
-if (bgDots) {
-  const particleCount = 26;
-  const palette = ['#dfeeff', '#9fc9ff', '#d8f1d0', '#d7c29d', '#f5e6a9'];
-
-  for (let i = 0; i < particleCount; i++) {
-    const dot = document.createElement('span');
-    dot.className = 'dot-particle';
-
-    const size = Math.random() * 8 + 5;
-    const left = Math.random() * 100;
-    const top = Math.random() * 100;
-    const duration = Math.random() * 18 + 16;
-    const delay = Math.random() * 10;
-
-    dot.style.width = `${size}px`;
-    dot.style.height = `${size}px`;
-    dot.style.left = `${left}%`;
-    dot.style.top = `${top}%`;
-    dot.style.background = `linear-gradient(135deg, ${palette[i % palette.length]}, rgba(255,255,255,0.75))`;
-    dot.style.animationDuration = `${duration}s`;
-    dot.style.animationDelay = `${delay}s`;
-
-    bgDots.appendChild(dot);
+  function paintSound() {
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundBtn.textContent = soundOn ? "DŹWIĘK: WŁ" : "DŹWIĘK: WYŁ";
   }
-}
+  function blip(freq, dur, delay) {
+    if (!soundOn) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var t0 = audio.currentTime + (delay || 0);
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.04, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t0); o.stop(t0 + dur);
+    } catch (e) { /* brak dźwięku */ }
+  }
+  soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem("pawel-sound", soundOn ? "on" : "off"); } catch (e) {}
+    paintSound();
+    blip(520, 0.08);
+  });
+  paintSound();
 
-const revealItems = document.querySelectorAll('.reveal, .info-card, .project-card, .feature-item, .timeline-item, .music-card, .contact-panel, .contact-intro');
+  /* ---------- Motyw dnia i nocy ---------- */
+  var themeBtn = $("#theme-toggle");
+  var dayTheme = false;
+  try { dayTheme = localStorage.getItem("pawel-theme") === "day"; } catch (e) {}
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
+  function paintTheme() {
+    root.setAttribute("data-theme", dayTheme ? "day" : "night");
+    themeBtn.setAttribute("aria-pressed", dayTheme ? "true" : "false");
+    themeBtn.textContent = dayTheme ? "DZIEŃ: WŁ" : "DZIEŃ: WYŁ";
+    window.dispatchEvent(new Event("themechange"));
+  }
+  themeBtn.addEventListener("click", function () {
+    dayTheme = !dayTheme;
+    try { localStorage.setItem("pawel-theme", dayTheme ? "day" : "night"); } catch (e) {}
+    paintTheme();
+    blip(dayTheme ? 660 : 360, 0.08);
+  });
+  paintTheme();
+
+  /* ---------- Powiadomienia ---------- */
+  var toastEl = $("#toast"), toastTimer;
+  function toast(title, text) {
+    toastEl.querySelector(".t-title").textContent = title;
+    toastEl.querySelector(".t-text").textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 4000);
+  }
+
+  /* ---------- Ukryte diamenty ---------- */
+  var diamondButtons = all("[data-diamond]");
+  var foundDiamonds = {};
+  try {
+    var savedDiamonds = localStorage.getItem("pawel-diamonds");
+    if (savedDiamonds) {
+      savedDiamonds.split(",").forEach(function (id) {
+        if (/^[1-3]$/.test(id)) foundDiamonds[id] = true;
+      });
+    }
+  } catch (e) {}
+
+  function paintDiamonds() {
+    var count = Object.keys(foundDiamonds).length;
+    $("#gem-count").textContent = count + "/" + diamondButtons.length;
+    diamondButtons.forEach(function (button) {
+      var found = !!foundDiamonds[button.getAttribute("data-diamond")];
+      button.classList.toggle("found", found);
+      button.setAttribute("aria-pressed", found ? "true" : "false");
+      button.setAttribute("aria-label", found ? "Diament zebrany" : "Znajdź ukryty diament");
+      button.disabled = found;
+    });
+  }
+
+  paintDiamonds();
+  diamondButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-diamond");
+      if (foundDiamonds[id]) return;
+      foundDiamonds[id] = true;
+      paintDiamonds();
+      try { localStorage.setItem("pawel-diamonds", Object.keys(foundDiamonds).join(",")); } catch (e) {}
+      var count = Object.keys(foundDiamonds).length;
+      if (count === diamondButtons.length) {
+        toast("Osiągnięcie odblokowane!", "Poszukiwacz skarbów: zebrano wszystkie diamenty!");
+        blip(660, 0.1, 0); blip(880, 0.1, 0.1); blip(1320, 0.18, 0.2);
+      } else {
+        toast("Diament znaleziony!", "Masz " + count + "/" + diamondButtons.length + ". Szukaj dalej!");
+        blip(880, 0.1);
       }
     });
-  },
-  {
-    threshold: 0.15,
-    rootMargin: '0px 0px -40px 0px'
-  }
-);
+  });
 
-revealItems.forEach((item) => {
-  item.classList.add('reveal');
-  revealObserver.observe(item);
-});
+  /* ---------- Sekcje ---------- */
+  var tabs = all("[role=tab]");
+  var visited = {};
+  var awarded = false;
 
-const filterButtons = document.querySelectorAll('.filter-button');
-const projectCards = document.querySelectorAll('.project-card');
-
-if (filterButtons.length > 0 && projectCards.length) {
-filterButtons.forEach((buttton) => {
-  button.addEventListener('click', () => {
-    const selectedFilter = button.dataset.filter;
-
-    filterButtons.forEach((filterButton) => {
-      filterButton.classList.remove('active');
+  function show(id) {
+    if (IDS.indexOf(id) === -1) id = IDS[0];
+    IDS.forEach(function (name) {
+      var panel = document.getElementById(name);
+      var tab = document.getElementById("tab-" + name);
+      var on = name === id;
+      if (on && panel.hidden) {
+        panel.hidden = false;
+        panel.classList.remove("enter");
+        void panel.offsetWidth;
+        panel.classList.add("enter");
+      } else if (!on) {
+        panel.hidden = true;
+      }
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
     });
-    button.classList.add('active');
+    visited[id] = true;
+    var count = Object.keys(visited).length;
+    $("#found").textContent = count;
+    all(".pips i").forEach(function (p, i) { p.classList.toggle("on", i < count); });
+    if (count === IDS.length && !awarded) {
+      awarded = true;
+      toast("Osiągnięcie odblokowane!", "Zwiedzacz: odwiedziłeś wszystkie sekcje.");
+      blip(660, 0.1, 0); blip(880, 0.1, 0.1); blip(1320, 0.18, 0.2);
+    }
+  }
+  function current() { return (location.hash || "").replace("#", ""); }
+  function go(id) {
+    try { location.hash = id; } catch (e) {}
+    show(id);
+  }
 
-    projectCards.forEach((card) => {
-      const cardCategory = card.dataset.category;
-      const shouldShow = selectedFilter === 'all' || cardCategory === selectedFilter;
-      card.style.display = shouldShow ? 'block' : 'none';
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { blip(300, 0.07); go(tab.getAttribute("data-target")); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i + tabs.length - 1) % tabs.length];
+      if (next) { e.preventDefault(); next.focus(); next.click(); }
     });
   });
-});
-}
+  all("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      blip(300, 0.07);
+      go(b.getAttribute("data-go"));
+      $("#nav").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  });
+  window.addEventListener("hashchange", function () { show(current()); });
+  show(current());
+
+  /* ---------- Napis maszynowy ---------- */
+  var typed = $("#typed");
+  if (typed && !reduce) {
+    var full = typed.getAttribute("data-text") || typed.textContent;
+    var n = 0;
+    typed.textContent = "";
+    (function step() {
+      n += 1;
+      typed.textContent = full.slice(0, n);
+      if (n < full.length) setTimeout(step, 42);
+    })();
+  }
+
+  /* ---------- Kostka ---------- */
+  var scene = $("#cube-scene");
+  if (scene) {
+    scene.addEventListener("click", function () {
+      blip(180, 0.12);
+      scene.classList.remove("hop");
+      void scene.offsetWidth;
+      scene.classList.add("hop");
+    });
+  }
+
+  /* ---------- Projekty ---------- */
+  all(".more").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.textContent = open ? "SZCZEGÓŁY" : "ZWIŃ";
+      box.hidden = open;
+      blip(open ? 240 : 360, 0.06);
+    });
+  });
+
+  /* ---------- Ekwipunek ---------- */
+  var slots = all(".slot[data-name]");
+  function pick(i) {
+    var s = slots[i];
+    if (!s) return;
+    slots.forEach(function (x) { x.classList.toggle("sel", x === s); });
+    $("#si-name").textContent = s.getAttribute("data-name");
+    $("#si-level").textContent = "poziom " + s.getAttribute("data-level") + "/10";
+    $("#si-desc").textContent = s.getAttribute("data-desc");
+    blip(420 + i * 40, 0.05);
+  }
+  slots.forEach(function (s, i) { s.addEventListener("click", function () { pick(i); }); });
+  if (slots.length) slots[0].classList.add("sel");
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.getElementById("umiejetnosci").hidden) return;
+    if (/^[1-9]$/.test(e.key)) pick(parseInt(e.key, 10) - 1);
+  });
+
+  /* ---------- Kopiowanie ---------- */
+  function fallbackCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject();
+    });
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+  all("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      copy(text).then(function () {
+        toast("Skopiowano", text);
+        blip(700, 0.08);
+      }, function () {
+        toast("Nie udało się skopiować", "Zaznacz tekst i skopiuj ręcznie.");
+      });
+    });
+  });
+})();

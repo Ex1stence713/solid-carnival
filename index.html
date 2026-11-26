@@ -1,294 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zayden | Portfolio</title>
-    <meta
-      name="description"
-      content="Portfolio i strona osobista tworzona w stylu nowoczesnego, prostego i profesjonalnego designu."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.google.com/specimen/Rye?categoryFilters=Appearance:%2FTheme%2FWoodtype&preview.script=Latn"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.google.com/specimen/Rye?categoryFilters=Appearance:%2FTheme%2FWoodtype&preview.script=Latn"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Ładowanie strony">
-      <div class="loader-content">
-        <span class="loader-brand">Zayden</span>
-        <p class="loader-message" id="loader-message">Przygotowuję stronę...</p>
-        <div class="loader-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <span id="loader-progress-bar"></span>
-        </div>
-        <strong class="loader-percent" id="loader-percent">0%</strong>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>hksvh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="sound" id="sound" type="button" aria-pressed="true">DŹWIĘK: WŁ</button>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Przełącz motyw dnia i nocy" aria-pressed="false">DZIEŃ: WYŁ</button>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>hksvh</h1>
+      <p class="tagline"><span id="typed" data-text="Projektuję strony, które wyglądają jak zrobione ręką człowieka.">Projektuję strony, które wyglądają jak zrobione ręką człowieka.</span><span class="caret" aria-hidden="true"></span></p>
+      <button class="btn cta" type="button" data-go="projekty">ZOBACZ PROJEKTY</button>
+    </div>
+    <div class="cube-scene" id="cube-scene" aria-hidden="true">
+      <div class="cube" id="cube">
+        <i class="face f-front"></i><i class="face f-back"></i>
+        <i class="face f-right"></i><i class="face f-left"></i>
+        <i class="face f-top"></i><i class="face f-bottom"></i>
       </div>
     </div>
-    <div class="bg-dots" id="bg-dots" aria-hidden="true"></div>
+    <button class="diamond-find" type="button" data-diamond="1" aria-label="Znajdź ukryty diament" aria-pressed="false" title="Ukryty diament"><span aria-hidden="true">◆</span></button>
+  </header>
 
-    <header class="site-header">
-      <div class="container nav">
-        <div class="brand">Zayden</div>
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="about.html">O mnie</a>
-          <a href="projects.html">Projekty</a>
-          <a href="#services">Usługi</a>
-          <a href="contact.html">Kontakt</a>
-        </nav>
-        <a class="button button-small" href="contact.html">Napisz do mnie</a>
-      </div>
-    </header>
+  <!-- Nawigacja -->
+  <div class="navbar" id="nav">
+    <nav role="tablist" aria-label="Sekcje strony">
+      <button class="btn" role="tab" id="tab-o-mnie" aria-controls="o-mnie" data-target="o-mnie" aria-selected="true">O MNIE</button>
+      <button class="btn" role="tab" id="tab-projekty" aria-controls="projekty" data-target="projekty" aria-selected="false">PROJEKTY</button>
+      <button class="btn" role="tab" id="tab-umiejetnosci" aria-controls="umiejetnosci" data-target="umiejetnosci" aria-selected="false">UMIEJĘTNOŚCI</button>
+      <button class="btn" role="tab" id="tab-kontakt" aria-controls="kontakt" data-target="kontakt" aria-selected="false">KONTAKT</button>
+    </nav>
+    <p class="quest">Odkryte sekcje
+      <span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+      <span id="found">1</span>/4
+      <span class="gem-counter" aria-live="polite"><span>Diamenty</span><span id="gem-count">0/3</span></span>
+    </p>
+  </div>
 
-    <main>
-      <section class="hero reveal">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Frontend & automation</p>
-            <h1>Tworze strony, które działaja i dobrze wygladaja.</h1>
-            <p class="lead">
-              Jestem Paweł projektantem i deweloperem webowym z pasją do prostych, czytelnych i nowoczesnych rozwiązań. Tworzę strony internetowe bezzbędnego chaosu.
-            </p>
-            <div class="cta-row">
-              <a class="button" href="contact.html">Skontaktuj sie</a>
-              <a class="button button-secondary" href="about.html">Dowiedz sie wiecej</a>
-            </div>
-            <ul class="mini-stats" aria-label="Statystyki osoby">
-              <li><strong>2+</strong><span>lata praktyki</span></li>
-              <li><strong>6+</strong><span>realizacji</span></li>
-              <li><strong>100%</strong><span>dobry humor</span></li>
-            </ul>
-          </div>
+  <!-- Treść -->
+  <main class="world">
+    <div class="grass" aria-hidden="true"></div>
+    <div class="panel">
 
-          <div class="hero-panel" aria-label="Podgląd projektu">
-            <div class="panel-card card-top">
-              <span class="tag">Umiejętności</span>
-              <h2></h2>
-
-              <div class="skill-list" aria-label="Lista umiejętności">
-                <div class="skill-item">
-                  <div class="skill-meta">
-                    <span>HTML</span>
-                    <strong>40%</strong>
-                  </div>
-                  <div class="skill-bar"><span class="skill-load-A" style="width: 40%"></span></div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="skill-meta">
-                    <span>JavaScript</span>
-                    <strong>82%</strong>
-                  </div>
-                  <div class="skill-bar"><span class="skill-load-B" style="width: 82%"></span></div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="skill-meta">
-                    <span>Montaż filmów</span>
-                    <strong>55%</strong>
-                  </div>
-                  <div class="skill-bar"><span class="skill-load-C" style="width: 55%"></span></div>
-                </div>
-
-                <div class="skill-item">
-                  <div class="skill-meta">
-                    <span>Node.js</span>
-                    <strong>45%</strong>
-                  </div>
-                  <div class="skill-bar"><span class="skill-load-D" style="width: 45%"></span></div>
-                </div>
-                </div>
-              </div>
-            </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" class="section reveal">
-        <div class="container section-header">
-          <p class="eyebrow">O mnie</p>
-          <h2>Proste rozwiązania, dobre efekty i jasny design.</h2>
-        </div>
-
-        <div class="container cards">
-          <article class="info-card">
-            <div class="icon-box">1️⃣</div>
-            <h3>Frontend</h3>
-            <p>Buduję nowoczesne, szybkie i czytelne strony internetowe z naciskiem na UX i estetykę.</p>
-          </article>
-
-          <article class="info-card">
-            <div class="icon-box">2️⃣</div>
-            <h3>Automatyzacja</h3>
-            <p>Tworzę proste narzędzia i automatyzacje, które oszczędzają czas i upraszczają codzienną pracę.</p>
-          </article>
-
-          <article class="info-card">
-            <div class="icon-box">3️⃣</div>
-            <h3>Rozwój</h3>
-            <p>Uczę się nowych technologii, testuję rozwiązania i ciągle doskonalę swoje kompetencje.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="projects" class="section reveal">
-        <div class="container section-header">
-          <p class="eyebrow">Projekty</p>
-          <h2>Realizacje, które łączą funkcję i estetykę.</h2>
-        </div>
-
-        <div class="container projects-grid">
-          <article class="project-card">
-            <span class="project-tag">Web</span>
-            <h3>Landing page</h3>
-            <p>Strona prezentacyjna z prostym przekazem, nowoczesnym układem i wyraźnym CTA.</p>
-            <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JS</li>
-            </ul>
-          </article>
-
-          <article class="project-card">
-            <span class="project-tag">Bot</span>
-            <h3>Discord automation</h3>
-            <p>Automatyzacja powiadomień, komunikacji i prostych procesów w serwerze Discord.</p>
-            <ul>
-              <li>Node.js</li>
-              <li>API</li>
-              <li>Bot</li>
-            </ul>
-          </article>
-
-          <article class="project-card">
-            <span class="project-tag">UI</span>
-            <h3>Prototypy i mockupy</h3>
-            <p>Tworzenie koncepcji interfejsów, prostych układów i szybkich mockupów UX.</p>
-            <ul>
-              <li>Figma</li>
-              <li>UX</li>
-              <li>UI</li>
-            </ul>
-          </article>
-
-          <article class="project-card">
-            <span class="project-tag">Media</span>
-            <h3>Montaż wideo</h3>
-            <p>Obróbka materiałów, krótkie klipy i elementy graficzne do social mediów.</p>
-            <ul>
-              <li>Premiere</li>
-              <li>Cut</li>
-              <li>Social</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="services" class="section muted-section reveal">
-        <div class="container split">
+      <!-- EDYTUJ: teksty poniżej to szkic. Zmień je na swoje. -->
+      <section id="o-mnie" role="tabpanel" aria-labelledby="tab-o-mnie">
+        <h2>O MNIE</h2>
+        <div class="about">
           <div>
-            <p class="eyebrow">Co robię</p>
-            <h2>Pomagam budować rzeczy, które są estetyczne i użyteczne.</h2>
+            <p>Cześć z tej strony Paweł. Pochodze z województwa Świętokrzyskiego oraz mam 20 lat. Moim hobby lub zainteresowaniem jak kto tam nazywa jest Granie w gry ( League of Legends, MTA, Minecraft, cs1.6, World Of Tanks) oraz jazda na rowerze oraz Gotowanie różnych potraw w wolnym czasie.</p>
+            <p>
+Uwielbiam słuchać muzyki takie jak hip-hopu i rap , dlatego często Mam odpalone rzeczy muzyczne :D. Komputer to dla mnie okno na świat. Bardzo lubię rozmawiać na czacie i poznawać różnych ludzi. Często spotykam tam osoby, od których dowiaduję się różnych ciekawych rzeczy, jednym słowem łączę przyjemne z pożytecznym.</p>
+            <p class="muted">
+Jestem komunikatywną osobą. Myślę, że potrafiłbym zachować się w każdej sytuacji. Wiem, iż aby przetrwać trzeba nie poddawać sie  dlatego nigdy się nie poddaję i ide dalej do celu , zawsze dążę do celu nawet w trudnych sytuacjach! Mam wielu przyjaciół w tym kilku sprawdzonych.</p>
           </div>
-
-          <div class="feature-list">
-            <div class="feature-item">
-              <strong>Strony internetowe</strong>
-              <span>Landing page, portfolio, małe strony firmowe i prezentacyjne.</span>
-            </div>
-            <div class="feature-item">
-              <strong>Automatyzacja</strong>
-              <span>Boty, skrypty i uproszczone procesy, które oszczędzają czas i wysiłek.</span>
-            </div>
-            <div class="feature-item">
-              <strong>UI / UX i grafika</strong>
-              <span>Lepszy układ, czystszy design i wygodniejsze doświadczenie użytkownika.</span>
-            </div>
-          </div>
+          <aside class="card">
+            <button class="diamond-find" type="button" data-diamond="2" aria-label="Znajdź ukryty diament" aria-pressed="false" title="Ukryty diament"><span aria-hidden="true">◆</span></button>
+            <canvas id="avatar" width="8" height="8" aria-label="Awatar Pawła w pikselach" role="img"></canvas>
+            <div class="xp" role="img" aria-label="Poziom 7, doświadczenie 62 procent"><span style="--xp: 62%"></span><b>7</b></div>
+            <dl class="stats">
+              <div><dt>Gracz</dt><dd>Paweł</dd></div>
+              <div><dt>Klasa</dt><dd>Twórca stron</dd></div>
+              <div><dt>Narzędzia</dt><dd>HTML, CSS, JS</dd></div>
+              <div><dt>Styl</dt><dd>Ręcznie robiony</dd></div>
+            </dl>
+          </aside>
         </div>
       </section>
 
-      <section class="section reveal">
-        <div class="container split timeline-wrap">
-          <div>
-            <p class="eyebrow">Doświadczenie</p>
-            <h2>Trochę o mojej drodze.</h2>
-          </div>
-
-          <div class="timeline">
-            <div class="timeline-item">
-              <span class="timeline-year">2022</span>
-              <div class="timeline-content">
-                <strong>Pierwsze kroki</strong>
-                <p>Zacząłem poznawać HTML, CSS i podstawy tworzenia stron internetowych.</p>
+      <section id="projekty" role="tabpanel" aria-labelledby="tab-projekty" hidden>
+        <h2>PROJEKTY</h2>
+        <div class="projects">
+          <article class="project">
+            <div class="icon grass-icon" aria-hidden="true"></div>
+            <div class="p-body">
+              <h3>Moja strona osobista</h3>
+              <p>Ręcznie zrobiona strona w HTML, CSS i JavaScript, z animacjami przy przewijaniu i wyglądem, który ma wyglądać jak zrobiony przez człowieka.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+              <button class="btn small more" type="button" aria-expanded="false" aria-controls="d1">SZCZEGÓŁY</button>
+              <div class="details" id="d1" hidden>
+                <ul>
+                  <li>Ciemne granatowe tło, ciepłe miedziane akcenty.</li>
+                  <li>Styl notesu i karteczek zamiast gładkiego szablonu.</li>
+                  <li>Para krojów Lora i Inter.</li>
+                </ul>
               </div>
             </div>
-
-            <div class="timeline-item">
-              <span class="timeline-year">2023</span>
-              <div class="timeline-content">
-                <strong>Rozwój i praktyka</strong>
-                <p>Pracowałem nad pierwszymi projektami i zaczynałem budować własny styl.</p>
+          </article>
+          <article class="project">
+            <div class="icon gold-icon" aria-hidden="true"></div>
+            <div class="p-body">
+              <h3>Serwer Discord</h3>
+              <p>Społeczność do gadania poznawania róznych tematów oraz ludzi</p>
+              <div class="tags"><span class="tag example">PRZYKŁAD</span><span class="tag">technologia</span></div>
+              <button class="btn small more" type="button" aria-expanded="false" aria-controls="d2">SZCZEGÓŁY</button>
+              <div class="details" id="d2" hidden>
+                <ul>
+                  <li>Co było najtrudniejsze.</li>
+                  <li>Czego się nauczyłeś.</li>
+                  <li>Link do strony lub kodu.</li>
+                </ul>
               </div>
             </div>
-
-            <div class="timeline-item">
-              <span class="timeline-year">2024+</span>
-              <div class="timeline-content">
-                <strong>Projekty i automatyzacja</strong>
-                <p>Tworzę strony, automatyzacje i rozwiązania, które są proste i użyteczne.</p>
+          </article>
+          <article class="project">
+            <div class="icon ice-icon" aria-hidden="true"></div>
+            <button class="diamond-find" type="button" data-diamond="3" aria-label="Znajdź ukryty diament" aria-pressed="false" title="Ukryty diament"><span aria-hidden="true">◆</span></button>
+            <div class="p-body">
+              <h3>Kolejny projekt</h3>
+              <p>Miejsce na następną pracę. Skopiuj ten blok, żeby dodać więcej.</p>
+              <div class="tags"><span class="tag example">PRZYKŁAD</span><span class="tag">technologia</span></div>
+              <button class="btn small more" type="button" aria-expanded="false" aria-controls="d3">SZCZEGÓŁY</button>
+              <div class="details" id="d3" hidden>
+                <ul>
+                  <li>Opis, zrzut ekranu albo link.</li>
+                </ul>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      <section class="section muted-section reveal" id="music">
-        <div class="container music-wrap">
-          <div>
-            <p class="eyebrow">Muzyka</p>
-            <h2>Na chwilę odpoczynku.</h2>
-          </div>
-
-          <div class="music-box">
-            <div class="music-card">
-              <span class="music-label">Teraz Gramy</span>
-              <h3>Tax Free - Latamy</h3>
-              <a
-                class="music-link"
-                href="https://www.youtube.com/watch?v=QliuXIYYTZE&list=RDrVo9p9ijjT0&index=6"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Otwórz muzyke
-              </a>
-            </div>
-          </div>
+      <section id="umiejetnosci" role="tabpanel" aria-labelledby="tab-umiejetnosci" hidden>
+        <h2>UMIEJĘTNOŚCI</h2>
+        <p class="muted">Twój ekwipunek. Kliknij przedmiot albo naciśnij klawisz 1–9.</p>
+        <!-- EDYTUJ: data-level to poziom 1–10 (szkic). -->
+        <div class="hotbar" id="hotbar">
+          <button class="slot" type="button" data-key="1" data-name="HTML" data-level="8" data-desc="Semantyczny kod i przejrzysta struktura stron.">HTML<span class="lv" style="--lv: 8"></span></button>
+          <button class="slot" type="button" data-key="2" data-name="CSS" data-level="8" data-desc="Układy, kolory, typografia i animacje bez bibliotek.">CSS<span class="lv" style="--lv: 8"></span></button>
+          <button class="slot" type="button" data-key="3" data-name="JavaScript" data-level="6" data-desc="Interakcje, animacje przy przewijaniu, drobne narzędzia.">JS<span class="lv" style="--lv: 6"></span></button>
+          <button class="slot" type="button" data-key="4" data-name="Projektowanie UI" data-level="7" data-desc="Pomysł na wygląd strony od palety kolorów po układ.">UI<span class="lv" style="--lv: 7"></span></button>
+          <button class="slot" type="button" data-key="5" data-name="Typografia" data-level="7" data-desc="Dobieranie krojów, na przykład Lora z Inter.">FONTY<span class="lv" style="--lv: 7"></span></button>
+          <button class="slot" type="button" data-key="6" data-name="Animacje" data-level="6" data-desc="Ruch, który coś znaczy, bez przesady.">ANIM<span class="lv" style="--lv: 6"></span></button>
+          <div class="slot empty" data-key="7" aria-hidden="true"></div>
+          <div class="slot empty" data-key="8" aria-hidden="true"></div>
+          <div class="slot empty" data-key="9" aria-hidden="true"></div>
+        </div>
+        <div class="slot-info" id="slot-info" aria-live="polite">
+          <strong id="si-name">HTML</strong>
+          <span id="si-level" class="si-level">poziom 8/10</span>
+          <span id="si-desc">Semantyczny kod i przejrzysta struktura stron.</span>
         </div>
       </section>
-    </main>
 
-    <footer id="contact" class="site-footer">
-      <div class="container footer-wrap">
-        <div>
-          <div class="brand">Zayden</div>
-          <p>Boty Discord, Strony Internetowe</p>
+      <section id="kontakt" role="tabpanel" aria-labelledby="tab-kontakt" hidden>
+        <h2>KONTAKT</h2>
+        <div class="sign">
+          <div class="row"><span class="lab">E-mail</span><code>owowdjdd@gmail.com</code><button class="btn small" type="button" data-copy="owowdjdd@gmail.com">KOPIUJ</button></div>
+          <div class="row"><span class="lab">Discord</span><code>.beym.</code><button class="btn small" type="button" data-copy="wpisz-nick">KOPIUJ</button></div>
+          <div class="row"><span class="lab">GitHub</span><code>Ex1stence</code><button class="btn small" type="button" data-copy="wpisz-nazwe">KOPIUJ</button></div>
         </div>
-        <div class="footer-actions">
-          <a class="button button-secondary" href="https://discord.gg/jVQqcZz2kB" target="_blank" rel="noreferrer">Dołącz na Discord</a>
-          <a class="button" href="mailto:pawelpracagajewski@gmail.com">pawelpracagajewski@gmail.com</a>
-        </div>
-      </div>
-    </footer>
+      </section>
 
-    <script src="script.js"></script>
-  </body>
+    </div>
+  </main>
+
+  <footer>Zbudowane z kwadratów.</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="t-icon" aria-hidden="true"></span>
+  <div><strong class="t-title"></strong><span class="t-text"></span></div>
+</div>
+
+<script src="scene.js"></script>
+<script src="script.js"></script>
+</body>
 </html>
