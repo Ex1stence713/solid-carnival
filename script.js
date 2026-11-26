@@ -1,7 +1,7 @@
 // Zachowanie strony: sekcje, dźwięk, osiągnięcia, ekwipunek, kopiowanie.
 (function () {
   "use strict";
-  var IDS = ["o-mnie", "projekty", "umiejetnosci", "kontakt"];
+  var IDS = ["o-mnie", "projekty", "umiejetnosci", "budowanie", "kontakt"];
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
   function $(sel) { return document.querySelector(sel); }
@@ -109,6 +109,72 @@
       }
     });
   });
+
+  /* ---------- Budowanie świata ---------- */
+  var blockNames = { grass: "trawę", dirt: "ziemię", stone: "kamień", diamond: "diament" };
+  var paletteBlocks = all(".palette-block");
+  var buildCells = all(".build-cell");
+  var worldBlocks = buildCells.map(function (cell) { return cell.getAttribute("data-block"); });
+  var selectedBlock = "grass";
+  try {
+    var savedWorld = localStorage.getItem("pawel-world");
+    if (savedWorld) {
+      var savedBlocks = savedWorld.split(",");
+      var validWorld = savedBlocks.length === buildCells.length && savedBlocks.every(function (block) {
+        return block === "empty" || Object.prototype.hasOwnProperty.call(blockNames, block);
+      });
+      if (validWorld) worldBlocks = savedBlocks;
+    }
+  } catch (e) {}
+
+  function paintWorld() {
+    var placed = 0;
+    buildCells.forEach(function (cell, i) {
+      var type = worldBlocks[i];
+      cell.setAttribute("data-block", type);
+      cell.setAttribute("aria-label", "Pole " + (i + 1) + ": " + (type === "empty" ? "puste" : blockNames[type]));
+      if (type !== "empty") placed += 1;
+    });
+    $("#world-count").textContent = placed;
+  }
+
+  function saveWorld() {
+    try { localStorage.setItem("pawel-world", worldBlocks.join(",")); } catch (e) {}
+  }
+
+  paletteBlocks.forEach(function (button) {
+    button.addEventListener("click", function () {
+      selectedBlock = button.getAttribute("data-block");
+      paletteBlocks.forEach(function (item) {
+        var selected = item === button;
+        item.classList.toggle("selected", selected);
+        item.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+      $("#build-status").textContent = "Wybrano " + blockNames[selectedBlock] + ". Kliknij puste pole, aby postawić blok.";
+      blip(420, 0.05);
+    });
+  });
+
+  buildCells.forEach(function (cell, i) {
+    cell.addEventListener("click", function () {
+      var currentBlock = worldBlocks[i];
+      if (currentBlock === "empty") {
+        worldBlocks[i] = selectedBlock;
+        $("#build-status").textContent = "Postawiono " + blockNames[selectedBlock] + " na polu " + (i + 1) + ".";
+        blip(560, 0.06);
+      } else {
+        worldBlocks[i] = "empty";
+        $("#build-status").textContent = "Wykopano " + blockNames[currentBlock] + " z pola " + (i + 1) + ".";
+        blip(190, 0.07);
+      }
+      paintWorld();
+      saveWorld();
+      cell.classList.remove("block-pop");
+      void cell.offsetWidth;
+      cell.classList.add("block-pop");
+    });
+  });
+  paintWorld();
 
   /* ---------- Sekcje ---------- */
   var tabs = all("[role=tab]");

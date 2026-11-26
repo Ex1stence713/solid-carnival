@@ -40,11 +40,12 @@
       <button class="btn" role="tab" id="tab-o-mnie" aria-controls="o-mnie" data-target="o-mnie" aria-selected="true">O MNIE</button>
       <button class="btn" role="tab" id="tab-projekty" aria-controls="projekty" data-target="projekty" aria-selected="false">PROJEKTY</button>
       <button class="btn" role="tab" id="tab-umiejetnosci" aria-controls="umiejetnosci" data-target="umiejetnosci" aria-selected="false">UMIEJĘTNOŚCI</button>
+      <button class="btn" role="tab" id="tab-budowanie" aria-controls="budowanie" data-target="budowanie" aria-selected="false">BUDOWANIE</button>
       <button class="btn" role="tab" id="tab-kontakt" aria-controls="kontakt" data-target="kontakt" aria-selected="false">KONTAKT</button>
     </nav>
     <p class="quest">Odkryte sekcje
-      <span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
-      <span id="found">1</span>/4
+      <span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+      <span id="found">1</span>/5
       <span class="gem-counter" aria-live="polite"><span>Diamenty</span><span id="gem-count">0/3</span></span>
     </p>
   </div>
@@ -107,24 +108,9 @@ Jestem komunikatywną osobą. Myślę, że potrafiłbym zachować się w każdej
               <button class="btn small more" type="button" aria-expanded="false" aria-controls="d2">SZCZEGÓŁY</button>
               <div class="details" id="d2" hidden>
                 <ul>
-                  <li>Co było najtrudniejsze.</li>
-                  <li>Czego się nauczyłeś.</li>
-                  <li>Link do strony lub kodu.</li>
-                </ul>
-              </div>
-            </div>
-          </article>
-          <article class="project">
-            <div class="icon ice-icon" aria-hidden="true"></div>
-            <button class="diamond-find" type="button" data-diamond="3" aria-label="Znajdź ukryty diament" aria-pressed="false" title="Ukryty diament"><span aria-hidden="true">◆</span></button>
-            <div class="p-body">
-              <h3>Kolejny projekt</h3>
-              <p>Miejsce na następną pracę. Skopiuj ten blok, żeby dodać więcej.</p>
-              <div class="tags"><span class="tag example">PRZYKŁAD</span><span class="tag">technologia</span></div>
-              <button class="btn small more" type="button" aria-expanded="false" aria-controls="d3">SZCZEGÓŁY</button>
-              <div class="details" id="d3" hidden>
-                <ul>
-                  <li>Opis, zrzut ekranu albo link.</li>
+                  <li>Najtrudniejsza rzecz to zebranie społeczności.</li>
+                  <li>Community to najlepsza rzecz.</li>
+                  <li>discord.gg/zveno</li>
                 </ul>
               </div>
             </div>
@@ -154,6 +140,37 @@ Jestem komunikatywną osobą. Myślę, że potrafiłbym zachować się w każdej
         </div>
       </section>
 
+      <section id="budowanie" role="tabpanel" aria-labelledby="tab-budowanie" hidden>
+        <h2 id="build-title">PLAC BUDOWY</h2>
+        <div class="build-zone" role="group" aria-labelledby="build-title">
+          <div class="build-header">
+            <p class="muted">Wybierz materiał. Kliknij puste pole, żeby postawić blok, albo zajęte, żeby go wykopać.</p>
+            <p class="build-count" aria-live="polite">W świecie: <strong id="world-count">8</strong>/12</p>
+          </div>
+          <div class="block-palette" role="group" aria-label="Wybierz rodzaj bloku">
+            <button class="palette-block selected" type="button" data-block="grass" aria-pressed="true"><span class="block-swatch grass-block" aria-hidden="true"></span>TRAWA</button>
+            <button class="palette-block" type="button" data-block="dirt" aria-pressed="false"><span class="block-swatch dirt-block" aria-hidden="true"></span>ZIEMIA</button>
+            <button class="palette-block" type="button" data-block="stone" aria-pressed="false"><span class="block-swatch stone-block" aria-hidden="true"></span>KAMIEŃ</button>
+            <button class="palette-block" type="button" data-block="diamond" aria-pressed="false"><span class="block-swatch diamond-block" aria-hidden="true"></span>DIAMENT</button>
+          </div>
+          <div class="build-grid" id="build-grid" role="group" aria-label="Plansza budowania">
+            <button class="build-cell" type="button" data-block="empty" aria-label="Pole 1: puste"></button>
+            <button class="build-cell" type="button" data-block="empty" aria-label="Pole 2: puste"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 3: trawa"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 4: trawa"></button>
+            <button class="build-cell" type="button" data-block="empty" aria-label="Pole 5: puste"></button>
+            <button class="build-cell" type="button" data-block="empty" aria-label="Pole 6: puste"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 7: trawa"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 8: trawa"></button>
+            <button class="build-cell" type="button" data-block="dirt" aria-label="Pole 9: ziemia"></button>
+            <button class="build-cell" type="button" data-block="dirt" aria-label="Pole 10: ziemia"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 11: trawa"></button>
+            <button class="build-cell" type="button" data-block="grass" aria-label="Pole 12: trawa"></button>
+          </div>
+          <p class="build-status" id="build-status" aria-live="polite">Wybrano trawę. Kliknij pole, aby zacząć budować.</p>
+        </div>
+      </section>
+
       <section id="kontakt" role="tabpanel" aria-labelledby="tab-kontakt" hidden>
         <h2>KONTAKT</h2>
         <div class="sign">
@@ -166,7 +183,7 @@ Jestem komunikatywną osobą. Myślę, że potrafiłbym zachować się w każdej
     </div>
   </main>
 
-  <footer>Zbudowane z kwadratów.</footer>
+  <footer>hksvh | Zabrania sie kopiowania</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
